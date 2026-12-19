@@ -1,0 +1,31 @@
+# Demo: a collector that trusts everyone. otelguard should BLOCK this.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+        cors:
+          allowed_origins: ["*"]
+processors:
+  tail_sampling:
+    policies:
+      - name: keep-important
+        type: string_attribute
+        string_attribute:
+          key: importance
+          values: [high]
+exporters:
+  otlp:
+    endpoint: http://backend.example.com:4317
+    headers:
+      api_key: demo-not-a-real-key
+    tls:
+      insecure_skip_verify: true
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [debug, otlp]
