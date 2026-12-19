@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "otelguard: audit OpenTelemetry Collector and Prometheus configs for zero-trust telemetry gaps"
+type: software
+authors:
+  - family-names: Sampathi
+    given-names: Shiva
+version: 0.1.0
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/agentbantu-wq/otelguard"
