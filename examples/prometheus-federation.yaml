@@ -1,0 +1,11 @@
+# Demo: federation that trusts a compromised target's labels.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: federate-edge
+    metrics_path: /federate
+    honor_labels: true
+    static_configs:
+      - targets: ["edge-prom.example.com:9090"]
+remote_write:
+  - url: http://storage.example.com/api/v1/write
