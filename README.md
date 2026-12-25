@@ -66,3 +66,19 @@ python3 -m unittest discover -s tests -v   # 20 tests
 ```
 
 MIT licensed.
+
+## Citation
+
+If you use otelguard in your work, please cite it using the metadata in [CITATION.cff](CITATION.cff) — GitHub's "Cite this repository" button uses the same file. Author: Shiva Sampathi.
+
+## Related tools
+
+Part of a small set of deterministic, local-first reliability tools by the same author:
+
+- [logbill](https://github.com/agentbantu-wq/logbill) — find what is inflating your observability bill (logs + metrics audit)
+- [k8s-timeline](https://github.com/agentbantu-wq/k8s-timeline) — reconstruct a Kubernetes incident timeline from cluster state
+- [alertnoise](https://github.com/agentbantu-wq/alertnoise) — audit alert history for noisy, flapping, non-actionable pages
+
+## License
+
+MIT — see [LICENSE](LICENSE).
